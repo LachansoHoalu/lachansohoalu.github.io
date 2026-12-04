@@ -1219,7 +1219,11 @@ const API_URL='https://script.google.com/macros/s/AKfycbzslSJEh5_WWRBifOOnGFpRST
 const SHARE_URL='';
 function callServer(name,args,ok,fail){const bad=function(m){if(fail)fail(m);else alert(m);};
 if(!API_URL){if(typeof google==='undefined'||!google.script){bad('Không kết nối được máy chủ. Vui lòng tải lại trang hoặc gọi đường dây nóng Công an phường Hoa Lư 0788.099.111.');return;}google.script.run.withSuccessHandler(ok).withFailureHandler(function(err){bad(err&&err.message?err.message:'Có lỗi xảy ra. Vui lòng thử lại.');})[name](...args);return;}
-fetch(API_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn:name,args:args})}).then(function(r){return r.json();}).then(function(j){if(j&&j.ok)ok(j.data);else bad((j&&j.error)||'Có lỗi xảy ra. Vui lòng thử lại.');},function(){bad('Không kết nối được máy chủ. Vui lòng kiểm tra mạng và thử lại.');});}
+/* Không đặt header Content-Type thủ công: một số trình duyệt bị treo yêu cầu khi có header này. Mỗi lần gọi tự hủy sau 7 giây và thử lại tối đa 2 lần. */
+const body=JSON.stringify({fn:name,args:args});
+const go=function(n){const ac=typeof AbortController!=='undefined'?new AbortController():null;const tm=setTimeout(function(){if(ac)ac.abort();},7000);
+fetch(API_URL,{method:'POST',body:body,signal:ac?ac.signal:undefined}).then(function(r){return r.json();}).then(function(j){clearTimeout(tm);if(j&&j.ok)ok(j.data);else bad((j&&j.error)||'Có lỗi xảy ra. Vui lòng thử lại.');},function(){clearTimeout(tm);if(n<2)go(n+1);else bad('Không kết nối được máy chủ. Vui lòng kiểm tra mạng và thử lại.');});};
+go(0);}
 function init(){try{setLogos();}catch(e){}applyFs();appUrl=SHARE_URL||location.href.split('#')[0].split('?')[0];$('inAppTip').classList.toggle('hidden',!IN_APP);setTimeout(cardAssets,300);if('speechSynthesis' in window){checkVoices();speechSynthesis.onvoiceschanged=checkVoices;}
 callServer('getPublicConfig',[],cfg=>{appUrl=SHARE_URL||(API_URL?location.href.split('#')[0].split('?')[0]:(cfg.appUrl||''));},m=>{$('introError').textContent=m;});prefetchAttempt();}
 function startQuiz(){$('introError').textContent='';profile=null;begin();}
