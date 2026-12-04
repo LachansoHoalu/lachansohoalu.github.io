@@ -98,7 +98,7 @@ a.btn{display:flex;align-items:center;justify-content:center;text-decoration:non
 @media(max-width:440px){.tb span{display:none}}@media(min-width:900px){body{background-size:330px}}
 .rm{font-weight:800;color:var(--r);font-size:17px;margin:6px 0 4px}
 .modal{position:fixed;inset:0;z-index:50;background:rgba(20,6,8,.8);display:flex;align-items:flex-start;justify-content:center;overflow:auto;padding:16px}.mbox{background:#fff;border-radius:20px;padding:14px;width:min(420px,100%)}.mbox img{width:100%;display:block;border-radius:12px}
-#resImg{width:100%;display:block;border-radius:14px;cursor:zoom-in;box-shadow:0 6px 18px #0003}.hint{font-size:12.5px;margin:8px 0 0}
+#resImg{width:100%;display:block;border-radius:14px;cursor:zoom-in;box-shadow:0 6px 18px #0003}#resImg.story{width:auto;max-width:100%;max-height:72vh;margin:0 auto}.cardopts{text-align:left;margin:14px 2px 0}.cardopts label{display:block;font-weight:800;font-size:16px;margin-bottom:6px}.cardopts label .mu{font-weight:500;font-size:14px}.cardopts input{width:100%;box-sizing:border-box;font:inherit;font-size:17px;padding:12px 14px;border:2px solid #e0d2cc;border-radius:12px;background:#fff}.cardopts input:focus{outline:none;border-color:var(--r)}.cardopts small{display:block;font-size:13px;margin-top:4px}.fmt{display:flex;gap:8px;margin-top:10px}.fmt button{flex:1;min-height:46px;border-radius:12px;border:2px solid var(--r);background:#fff;color:var(--r);font:inherit;font-weight:800;font-size:15px;cursor:pointer}.fmt button.on{background:var(--r);color:#fff}.act2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}.act2 .btn{margin:0;font-size:18px;min-height:58px;gap:8px}.act2 .btn svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}.btn.save{background:#17803d;box-shadow:0 6px 16px rgba(23,128,61,.25)}.ianote{background:#fff7e0;border:2px solid #e9c46a;border-radius:14px;padding:12px;margin-top:12px;text-align:left;font-size:15px;line-height:1.5}.ianote .btn{margin-top:8px}@media(max-width:440px){.act2{grid-template-columns:1fr}}.hint{font-size:12.5px;margin:8px 0 0}
 .stp{display:inline-block;background:var(--r);color:#fff;border-radius:99px;padding:1px 10px;font-size:.78em;font-weight:800;letter-spacing:.03em;margin-right:2px}
 :root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}.demo{background:#fff8e6;border:1px solid #f0dfb2;color:#6b4a00;border-radius:10px;padding:6px 10px;font-size:12.5px;text-align:center;margin-top:6px}
 body,button,input,select,textarea{font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
@@ -208,8 +208,16 @@ body{background:var(--bg)}
   <div class="card rescard">
     <div id="cardWrap"><div id="cardLoading" class="skel" aria-label="Đang tạo thẻ kết quả"><span>Đang tạo thẻ kết quả…</span></div><img id="resImg" class="hidden" alt="Thẻ kết quả của bạn" onclick="openCard()"></div>
     <p id="resultText" class="restext"></p>
-    <button class="btn share" id="cardBtn" onclick="shareCard()" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M12 3v12M7 8l5-5 5 5"/></svg>Gửi thẻ cho người thân qua Zalo</button>
-    <p class="mu hint">Chạm vào thẻ để phóng to · nhấn giữ vào thẻ để lưu ảnh</p>
+    <div class="cardopts">
+      <label for="cardName">Tên in trên thẻ <span class="mu">(không bắt buộc)</span></label>
+      <input id="cardName" type="text" maxlength="24" autocomplete="off" placeholder="Ví dụ: Bác Hùng, Tổ dân phố Tân Thành 1" oninput="nameChanged()" onchange="nameChanged(true)">
+      <small class="mu">Tên chỉ được in lên ảnh trên máy của bạn, không gửi đi đâu.</small>
+      <div class="fmt" role="group" aria-label="Khổ ảnh"><button type="button" id="fmtPost" class="on" aria-pressed="true" onclick="setFmt('post')">Khổ thường</button><button type="button" id="fmtStory" aria-pressed="false" onclick="setFmt('story')">Khổ dọc (Story)</button></div>
+    </div>
+    <div class="act2"><button class="btn save" id="saveBtn" onclick="saveCard()" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M4 19h16"/></svg>Lưu ảnh</button><button class="btn share" id="cardBtn" onclick="shareCard()" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v7a1 1 0 001 1h14a1 1 0 001-1v-7M12 3v12M7 8l5-5 5 5"/></svg>Gửi cho người thân</button></div>
+    <div id="iaNote" class="ianote hidden"><b>Bạn đang mở trong Zalo hoặc Facebook.</b> Để lưu ảnh: <b>nhấn giữ vào ảnh thẻ</b> phía trên, chọn <b>Lưu ảnh</b>. Nếu không được, bấm dấu <b>⋯</b> ở góc trên, chọn <b>Mở bằng trình duyệt</b>.<button type="button" class="btn alt" onclick="copyText(appUrl,'Đã sao chép link trang. Dán vào Chrome hoặc Safari để mở.')">Sao chép link trang</button></div>
+    <button type="button" class="btn alt" onclick="copyText(shareText())">Sao chép lời mời kèm link</button>
+    <p class="mu hint">Chạm vào thẻ để phóng to</p>
     <p class="mu" id="saveStatus">Đang lưu kết quả…</p>
     <button class="btn alt" onclick="restartQuiz()">Làm lại với câu hỏi khác</button>
   </div>
@@ -1205,7 +1213,7 @@ function speakCurrent(){const q=quiz[index];if(!q||!ttsOk)return;speechSynthesis
 function checkVoices(){if(!('speechSynthesis' in window))return;const v=speechSynthesis.getVoices();viVoice=v.find(x=>/^vi/i.test(x.lang))||null;ttsOk=!!viVoice;if(!$('quiz').classList.contains('hidden'))$('ttsBtn').classList.toggle('hidden',!ttsOk);}
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),4000);}
 function fallbackCopy(t,done){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();if(ok)done();else toast('Không sao chép được. Bạn hãy chụp màn hình thẻ kết quả để gửi.');}
-function copyText(t){const done=()=>toast('Đã sao chép lời mời. Mở Zalo và dán để gửi cho người thân.');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));else fallbackCopy(t,done);}
+function copyText(t,msg){const done=()=>toast(msg||'Đã sao chép lời mời. Mở Zalo và dán để gửi cho người thân.');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));else fallbackCopy(t,done);}
 function saveParticipant(){const ag=$('ageGroup').value,rg=$('residentGroup').value.trim(),m=$('pMsg'),b=$('pBtn');if(!ag||!rg){m.textContent='Vui lòng chọn độ tuổi và nhập tổ dân phố.';return;}b.disabled=true;m.textContent='Đang gửi…';callServer('saveParticipant',[attemptToken,{ageGroup:ag,residentGroup:rg}],()=>{m.textContent='Cảm ơn bạn! Đã ghi nhận cho '+rg+'.';},e=>{b.disabled=false;m.textContent='Chưa gửi được: '+e;});}
 let ttsOk=false,viVoice=null,lastFb=null;
 let appUrl='';
@@ -1226,7 +1234,7 @@ const fire=function(){if(done)return;if(sent>=waits.length){end();bad('Không k�
 const ac=typeof AbortController!=='undefined'?new AbortController():null;if(ac)acs.push(ac);clearTimeout(timer);timer=setTimeout(fire,waits[sent]);sent++;
 fetch(API_URL,{method:'POST',body:body,signal:ac?ac.signal:undefined}).then(function(r){return r.json();}).then(function(j){if(done)return;end();if(j&&j.ok)ok(j.data);else bad((j&&j.error)||'Có lỗi xảy ra. Vui lòng thử lại.');},function(){if(!done)fire();});};
 fire();}
-function init(){try{setLogos();}catch(e){}applyFs();appUrl=SHARE_URL||location.href.split('#')[0].split('?')[0];$('inAppTip').classList.toggle('hidden',!IN_APP);setTimeout(cardAssets,300);if('speechSynthesis' in window){checkVoices();speechSynthesis.onvoiceschanged=checkVoices;}
+function init(){try{setLogos();}catch(e){}applyFs();appUrl=SHARE_URL||location.href.split('#')[0].split('?')[0];$('inAppTip').classList.toggle('hidden',!IN_APP);$('iaNote').classList.toggle('hidden',!IN_APP);setTimeout(cardAssets,300);if('speechSynthesis' in window){checkVoices();speechSynthesis.onvoiceschanged=checkVoices;}
 callServer('getPublicConfig',[],cfg=>{appUrl=SHARE_URL||(API_URL?location.href.split('#')[0].split('?')[0]:(cfg.appUrl||''));},m=>{$('introError').textContent=m;});prefetchAttempt();}
 function startQuiz(){$('introError').textContent='';profile=null;begin();}
 /* Tải sẵn bộ câu hỏi ngay khi mở trang, để bấm "Bắt đầu" là vào câu 1 ngay */
@@ -1241,7 +1249,7 @@ if(me.st==='loading'){setStartBusy(true);me.cb=go;}else go();}
 /* Làm lại: quay về trang chủ, không tải lại trang */
 function restartQuiz(){closeCard();if(window.speechSynthesis)speechSynthesis.cancel();$('result').classList.add('hidden');$('quiz').classList.add('hidden');$('intro').classList.remove('hidden');document.body.classList.remove('inquiz','inresult');$('ttsBtn').classList.add('hidden');
 quiz=[];answers=[];index=0;attemptToken='';wrongItems=[];groupStats={};lastRes=null;lastFb=null;cardBlob=null;cardKey='';
-$('resImg').classList.add('hidden');$('cardLoading').classList.remove('hidden');$('cardBtn').disabled=true;$('resultText').textContent='';$('review').innerHTML='';$('saveStatus').textContent='';
+$('resImg').classList.add('hidden');$('cardLoading').classList.remove('hidden');setCardBtns(false);$('resultText').textContent='';$('review').innerHTML='';$('saveStatus').textContent='';
 $('pBtn').disabled=false;$('pMsg').textContent='';$('introError').textContent='';$('stage').innerHTML='';setStartBusy(false);
 window.scrollTo(0,0);if(!pre)prefetchAttempt();}
 function renderQuestion(){const q=quiz[index];busy=false;pendingKey='';lastFb=null;
@@ -1270,10 +1278,23 @@ setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'nearest'}),60);}
 function nextQuestion(){if(busy)return;index++;if(index<quiz.length){renderQuestion();return;}finish();}
 function showCard(res){lastRes=res;const wr=res.total-res.score;
 $('resultText').textContent=res.score>=res.total?'Tuyệt vời! Bạn nhận diện đúng cả '+res.total+' thủ đoạn.':res.score>=Math.ceil(res.total*.6)?'Rất tốt! Bạn nhận diện đúng '+res.score+'/'+res.total+', còn '+wr+' thủ đoạn nữa cần biết (xem bên dưới).':'Không sao cả! Bạn vừa biết thêm '+wr+' thủ đoạn lừa đảo mới, xem bên dưới để phòng tránh.';
-const key=res.score+'/'+res.total;if(cardKey===key)return;cardKey=key;cardBlob=null;$('cardBtn').disabled=true;
-drawCard(res).then(function(cv){const done=function(b){if(cardKey!==key)return;cardBlob=b;let u;if(b){if(cardUrl)URL.revokeObjectURL(cardUrl);u=cardUrl=URL.createObjectURL(b);}else u=cv.toDataURL('image/jpeg',.9);
-$('resImg').src=u;$('resImg').classList.remove('hidden');$('cardLoading').classList.add('hidden');$('cardImg').src=u;$('dlBtn').href=u;$('cardBtn').disabled=false;if(res.score>=res.total)confetti();};
-try{cv.toBlob(done,'image/jpeg',.9);}catch(e){done(null);}});}
+renderCard();}
+/* Thẻ kết quả: khổ thường 1080×1350 hoặc khổ dọc 1080×1920; tên (nếu có) chỉ vẽ trên máy, không gửi đi */
+let cardFmt='post',cardName='',_nmT=0;
+const IS_IOS=/iPad|iPhone|iPod/.test(navigator.userAgent||'')||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function setCardBtns(on){['saveBtn','cardBtn'].forEach(function(id){const b=$(id);if(b)b.disabled=!on;});}
+function setFmt(f){cardFmt=f;[['fmtPost','post'],['fmtStory','story']].forEach(function(x){const b=$(x[0]);b.classList.toggle('on',x[1]===f);b.setAttribute('aria-pressed',x[1]===f?'true':'false');});renderCard();}
+function nameChanged(now){clearTimeout(_nmT);_nmT=setTimeout(function(){cardName=($('cardName').value||'').replace(/\s+/g,' ').trim().slice(0,24);renderCard();},now?0:600);}
+function renderCard(){const res=lastRes;if(!res)return;const key=res.score+'/'+res.total+'|'+cardFmt+'|'+cardName;if(cardKey===key)return;const first=!cardKey;cardKey=key;cardBlob=null;setCardBtns(false);$('resImg').style.opacity='.55';
+drawCard(res,{fmt:cardFmt,name:cardName}).then(function(cv){const done=function(b){if(cardKey!==key)return;cardBlob=b;let u;if(b&&!IN_APP){if(cardUrl)URL.revokeObjectURL(cardUrl);u=cardUrl=URL.createObjectURL(b);}else u=cv.toDataURL('image/jpeg',.75);
+const im=$('resImg');im.src=u;im.style.opacity='';im.classList.toggle('story',cardFmt==='story');im.classList.remove('hidden');$('cardLoading').classList.add('hidden');$('cardImg').src=u;$('dlBtn').href=u;$('dlBtn').download=cardFile();setCardBtns(true);if(first&&res.score>=res.total)confetti();};
+try{cv.toBlob(done,'image/jpeg',.75);}catch(e){done(null);}});}
+function cardFile(){return 'la-chan-so-hoa-lu'+(cardFmt==='story'?'-doc':'')+'.jpg';}
+/* Lưu ảnh: iPhone dùng bảng chia sẻ (có mục Lưu ảnh); Android, máy tính tải tệp; trong Zalo/Facebook thì hướng dẫn nhấn giữ ảnh */
+function saveCard(){if(!lastRes)return;if(!$('resImg').src||$('saveBtn').disabled){toast('Thẻ đang được tạo, bạn chờ một chút nhé.');return;}
+if(IN_APP||!cardBlob){openCard();return;}
+if(IS_IOS&&navigator.share&&navigator.canShare){try{const f=new File([cardBlob],cardFile(),{type:'image/jpeg'});if(navigator.canShare({files:[f]})){navigator.share({files:[f]}).then(function(){},function(e){if(e&&e.name==='AbortError')return;openCard();});return;}}catch(e){}}
+try{const a=document.createElement('a');a.href=cardUrl;a.download=cardFile();document.body.appendChild(a);a.click();a.remove();toast('Đã lưu ảnh vào máy (mục Tải xuống / Thư viện ảnh).');}catch(e){openCard();}}
 function confetti(){if(!window.matchMedia||!matchMedia('(prefers-reduced-motion: no-preference)').matches)return;const w=$('cardWrap'),cs=['#e9c46a','#f2d88f','#b3202a','#17803d','#0068ff','#fff'];for(let i=0;i<28;i++){const s=document.createElement('i');s.className='cf';s.style.left=(Math.random()*96)+'%';s.style.background=cs[i%cs.length];s.style.animationDelay=(Math.random()*.4)+'s';s.style.setProperty('--dx',(Math.random()*80-40)+'px');s.style.setProperty('--dy',(260+Math.random()*260)+'px');s.style.setProperty('--rot',(Math.random()*720-360)+'deg');w.appendChild(s);setTimeout(()=>s.remove(),2600);}}
 function finish(){document.body.classList.add('inresult');$('ttsBtn').classList.add('hidden');if(window.speechSynthesis)speechSynthesis.cancel();$('quiz').classList.add('hidden');$('result').classList.remove('hidden');window.scrollTo(0,0);
 $('saveStatus').textContent='Đang lưu kết quả…';setTimeout(function(){if(!pre)prefetchAttempt();},1500);
@@ -1333,12 +1354,13 @@ let dk=0;M.forEach(r=>r.forEach(c=>{if(c)dk++;}));p+=(Math.ceil(Math.abs(dk*20-s
 let best=0,bp=1e9;for(let m=0;m<8;m++){apply(m);fmt(m);const p=pen();if(p<bp){bp=p;best=m;}apply(m);}
 apply(best);fmt(best);return M;}
 
-function drawCard(res){
-const W=1080,H=1350,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),F='"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
+function drawCard(res,o){o=o||{};const story=o.fmt==='story',nm=o.name||'';
+const W=1080,H=story?1920:1350,DY=story?285:0,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),F='"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif';
 return cardAssets().then(function(a){const dr=a[0],lg=a[1],qm=_qr;
 const g=c.createLinearGradient(0,0,0,H);g.addColorStop(0,'#6f0f16');g.addColorStop(1,'#a51b25');c.fillStyle=g;c.fillRect(0,0,W,H);
 if(dr){c.globalAlpha=.13;c.drawImage(dr,W-640,-260,900,900);c.globalAlpha=.1;c.drawImage(dr,-300,H-640,900,900);c.globalAlpha=1;}
 c.strokeStyle='#e9c46a';c.lineWidth=6;rrect(c,28,28,W-56,H-56,40);c.stroke();
+c.save();c.translate(0,DY);
 let lx=80;if(lg){const h=130,w=Math.min(170,lg.width*h/lg.height);c.drawImage(lg,lx,70,w,h);lx+=w+34;}
 c.font='800 40px '+F;const nx=lx+c.measureText('CÔNG AN PHƯỜNG HOA LƯ').width/2;c.textAlign='center';c.fillStyle='#f2d88f';c.font='700 28px '+F;c.fillText('CÔNG AN TỈNH NINH BÌNH',nx,122);c.fillStyle='#fff';c.font='800 40px '+F;c.fillText('CÔNG AN PHƯỜNG HOA LƯ',nx,174);
 c.textAlign='center';c.fillStyle='#fff';c.font='800 64px '+F;c.fillText('MỖI NGƯỜI DÂN',W/2,300);c.fillStyle='#f2d88f';c.fillText('MỘT LÁ CHẮN SỐ',W/2,372);
@@ -1347,7 +1369,7 @@ const tier=full?['LÁ CHẮN VÀNG','#fbe38a','#d99a1d']:r>=.6?['LÁ CHẮN BẠ
 c.save();c.translate(270-12*13,440-3*13);c.scale(13,13);const p=new Path2D('M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z'),sg=c.createLinearGradient(0,3,0,21);sg.addColorStop(0,tier[1]);sg.addColorStop(1,tier[2]);c.fillStyle=sg;c.fill(p);c.lineWidth=.3;c.strokeStyle='#fff';c.stroke(p);c.restore();
 c.fillStyle='#6f0f16';c.font='800 84px '+F;c.fillText(res.score+'/'+res.total,270,566);c.font='800 28px '+F;c.fillText('câu đúng',270,614);
 c.textAlign='left';c.fillStyle=tier[1];c.font='800 48px '+F;c.fillText(tier[0],450,500);
-c.fillStyle='#fff';c.font='700 38px '+F;wrapText(c,full?'Tôi nhận diện đúng cả '+res.total+' thủ đoạn lừa đảo!':'Tôi vừa nhận diện thêm '+wr+' thủ đoạn lừa đảo mới',450,565,560,50);
+c.fillStyle='#fff';c.font='700 38px '+F;c.font=(nm?'700 36px ':'700 38px ')+F;wrapText(c,(nm||'Tôi')+(full?' nhận diện đúng cả '+res.total+' thủ đoạn lừa đảo!':' vừa nhận diện thêm '+wr+' thủ đoạn lừa đảo mới'),450,nm?555:565,560,nm?46:50);
 c.strokeStyle='#e9c46a';c.lineWidth=3;rrect(c,80,745,920,68,34);c.stroke();c.textAlign='center';c.fillStyle='#f2d88f';c.font='800 32px '+F;c.fillText('DỪNG LẠI  ·  KIỂM CHỨNG  ·  BẢO VỆ',W/2,790);
 c.fillStyle='#f2d88f';rrect(c,80,850,920,390,34);c.fill();
 const inv='Cùng tạo “Lá chắn số” để bảo vệ ông bà, bố mẹ và người thân trên không gian mạng nhé!';
@@ -1356,13 +1378,15 @@ const bx=620,by=868,bw=356,bh=354;c.fillStyle='#fff';rrect(c,bx,by,bw,bh,24);c.f
 c.textAlign='center';c.fillStyle='#6f0f16';c.font='800 30px '+F;c.fillText('Quét mã để thử',bx+bw/2,by+bh-18);}
 else{c.textAlign='center';c.fillStyle='#6f0f16';c.font='800 46px '+F;wrapText(c,inv,W/2,980,800,62);}
 c.textAlign='center';c.fillStyle='#fff';c.font='700 30px '+F;c.fillText('Đường dây nóng Công an phường Hoa Lư: 0788.099.111',W/2,1300);
+c.restore();
+if(story){c.textAlign='center';c.fillStyle='#f2d88f';c.font='800 44px '+F;c.fillText('Chia sẻ để bảo vệ người thân',W/2,190);let host='';try{host=new URL(appUrl).host;}catch(e){}if(host){c.fillStyle='#fff';c.font='700 34px '+F;c.fillText('Làm thử tại: '+host,W/2,H-190);}}
 return cv;});}
-function openCard(guide){if(!lastRes||!$('cardImg').src)return;$('shareGuide').classList.toggle('hidden',!guide);$('mHint').classList.toggle('hidden',!!guide);$('mShare').classList.toggle('hidden',!!guide);$('cardModal').classList.remove('hidden');document.body.style.overflow='hidden';}
+function openCard(guide){if(!lastRes||!$('cardImg').src)return;$('cardImg').style.maxHeight=cardFmt==='story'?'70vh':'';$('cardImg').style.objectFit='contain';$('shareGuide').classList.toggle('hidden',!guide);$('mHint').classList.toggle('hidden',!!guide);$('mShare').classList.toggle('hidden',!!guide);$('cardModal').classList.remove('hidden');document.body.style.overflow='hidden';}
 function closeCard(){$('cardModal').classList.add('hidden');document.body.style.overflow='';}
 function shareText(){return 'Mình vừa luyện nhận diện '+(lastRes?lastRes.total:5)+' thủ đoạn lừa đảo cùng Công an phường Hoa Lư. Cùng tạo “Lá chắn số” để bảo vệ ông bà, bố mẹ và người thân trên không gian mạng nhé! Chỉ 2 phút: '+(appUrl||'');}
 function shareFallback(t,canCopy){if(canCopy)copyText(t);openCard(true);}
 function shareCard(){if(!lastRes)return;if(!cardBlob){toast('Thẻ đang được tạo, bạn chờ một chút nhé.');return;}const t=shareText();let pr=null;
-try{if(!IN_APP&&navigator.share&&navigator.canShare){const f=new File([cardBlob],'la-chan-so-hoa-lu.jpg',{type:'image/jpeg'});if(navigator.canShare({files:[f]}))pr=navigator.share({files:[f],text:t});}}catch(e){pr=null;}
+try{if(!IN_APP&&navigator.share&&navigator.canShare){const f=new File([cardBlob],cardFile(),{type:'image/jpeg'});if(navigator.canShare({files:[f]}))pr=navigator.share({files:[f],text:t});}}catch(e){pr=null;}
 if(pr&&pr.then){pr.then(function(){toast('Cảm ơn bạn đã lan tỏa “Lá chắn số”!');},function(e){if(e&&e.name==='AbortError')return;shareFallback(t,false);});return;}
 shareFallback(t,true);}
 
