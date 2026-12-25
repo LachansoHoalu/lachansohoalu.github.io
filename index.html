@@ -10,7 +10,7 @@
 <!-- Ảnh và tiêu đề hiện khi gửi link qua Zalo, Facebook. Nếu đổi địa chỉ trang, sửa 2 dòng og:image và og:url bên dưới. -->
 <meta property="og:type" content="website">
 <meta property="og:title" content="Mỗi người dân, một lá chắn số – bạn nhận diện được mấy thủ đoạn lừa đảo?">
-<meta property="og:description" content="5 tình huống mô phỏng, 2 phút, ẩn danh. Cùng tạo “Lá chắn số” để bảo vệ ông bà, bố mẹ và người thân trên không gian mạng.">
+<meta property="og:description" content="5 tình huống mô phỏng, 2 phút, không cần điền thông tin cá nhân. Cùng tạo “Lá chắn số” để bảo vệ ông bà, bố mẹ và người thân trên không gian mạng.">
 <meta property="og:image" content="https://lachansohoalu.github.io/og.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:url" content="https://lachansohoalu.github.io/">
@@ -282,7 +282,7 @@ body:not(.inquiz) .drum{display:none}
   <div class="tools"><button type="button" id="ttsBtn" class="tb hidden" onclick="speakCurrent()" aria-label="Đọc to" title="Đọc to"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg><span>Đọc to</span></button><span class="fsz"><button type="button" class="tb" onclick="fontStep(-1)" aria-label="Giảm cỡ chữ" title="Giảm cỡ chữ">A−</button><output id="fsOut" aria-live="polite">100%</output><button type="button" class="tb" onclick="fontStep(1)" aria-label="Tăng cỡ chữ" title="Tăng cỡ chữ">A+</button></span></div>
   <div class="logos"><span class="lgw"><img id="logoCa" class="logo" alt="Công an hiệu"></span><div class="auth"><small>CÔNG AN TỈNH NINH BÌNH</small>CÔNG AN PHƯỜNG HOA LƯ</div></div>
   <h1>MỖI NGƯỜI DÂN<br><span><svg class="sh" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg>MỘT LÁ CHẮN SỐ</span></h1>
-  <p>Có tin thật, có lừa đảo. Bạn phân biệt được không?</p>
+  <p>Nếu kẻ lừa đảo gọi cho bạn ngay lúc này, bạn có nhận ra không?</p>
   <div class="cta"><button type="button" class="hbtn" id="startBtn" onclick="startPack('')"><span class="st"><b>Bắt đầu thử thách</b><small>5 câu, khoảng 2 phút, ẩn danh</small></span><i class="go"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></i></button></div>
   <button type="button" class="easy" id="easyBtn" aria-pressed="false" onclick="setEasy(!easy)"><i></i>Chữ to, dễ đọc</button>
   <div id="toln" class="toln hidden"></div>
@@ -346,7 +346,7 @@ body:not(.inquiz) .drum{display:none}
 <a class="kr k-hot" href="tel:0788099111"><span class="ki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 10.8a15 15 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11 11 0 003.5.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1 11 11 0 00.56 3.5 1 1 0 01-.25 1z"/></svg></span><span class="kt"><small>Đường dây nóng</small><b>0788.099.111</b></span><em>Gọi</em></a>
 <a class="kr k-fb" href="https://www.facebook.com/conganphuonghoalutinhninhbinh" target="_blank" rel="noopener"><span class="ki"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-8h2.700l.4-3.100h-3.100V8c0-.9.3-1.500 1.600-1.500h1.600V3.700c-.3 0-1.300-.1-2.400-.1-2.400 0-4 1.400-4 4.100v2.200H7.600V13h2.700v8z"/></svg></span><span class="kt"><small>Facebook</small><b class="url2">facebook.com/<wbr>conganphuonghoalutinhninhbinh</b></span><em>Mở</em></a>
 <p class="kn"><b>Tránh trang giả:</b> trang này có địa chỉ <b>lachansohoalu.github.io</b> và không bao giờ hỏi mật khẩu, mã OTP, số thẻ hay số tài khoản.</p></section>
-<nav class="cb2" aria-label="Dành cho cán bộ, tổ dân phố"><b>Dành cho cán bộ, tổ dân phố</b><a href="#thi-dua">Bảng thi đua</a><a href="#trinh-chieu">Trình chiếu khi họp</a><a href="#ma-qr">Mã QR theo tổ</a></nav>
+<nav class="cb2" aria-label="Dành cho cán bộ, tổ dân phố"><b>Dành cho cán bộ, tổ dân phố</b><a href="#trinh-chieu">Trình chiếu khi họp</a><a href="#ma-qr">Mã QR theo Tổ dân phố</a></nav>
 <footer class="ft"><b>Chủ động nhận diện – Tích cực phòng ngừa – Kiên quyết đấu tranh</b><br>CÔNG AN PHƯỜNG HOA LƯ<span class="fh"><br>Đường dây nóng Công an phường Hoa Lư: <a href="tel:0788099111" style="color:inherit;font-weight:700">0788.099.111</a></span><br>Tình huống mô phỏng phục vụ tuyên truyền, không phải thông báo hay yêu cầu giao dịch có thật.</footer>
 </div>
 <div id="sosModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="sosT"><div class="mbox sos"><h2 id="sosT">Vừa bị lừa? Làm ngay 5 việc</h2><ol>
@@ -1684,7 +1684,7 @@ if(story){c.textAlign='center';c.fillStyle='#f2d88f';c.font='800 44px '+F;c.fill
 return cv;});}
 function openCard(guide){if(!lastRes||!$('cardImg').src)return;$('cardImg').style.maxHeight=cardFmt==='story'?'70vh':'';$('cardImg').style.objectFit='contain';$('shareGuide').classList.toggle('hidden',!guide);$('mHint').classList.toggle('hidden',!!guide);$('mShare').classList.toggle('hidden',!!guide);$('cardModal').classList.remove('hidden');document.body.style.overflow='hidden';}
 function closeCard(){$('cardModal').classList.add('hidden');document.body.style.overflow='';}
-function shareText(){return INVITE[inviteId]+' Chương trình của Công an phường Hoa Lư, chỉ 2 phút, không cần họ tên: '+linkFor(toId);}
+function shareText(){return INVITE[inviteId]+' Chương trình của Công an phường Hoa Lư, chỉ 2 phút, không cần điền thông tin cá nhân: '+linkFor(toId);}
 function shareFallback(t,canCopy){if(canCopy)copyText(t);openCard(true);}
 function shareCard(){if(!lastRes)return;if(!cardBlob){toast('Thẻ đang được tạo, bạn chờ một chút nhé.');return;}const t=shareText();let pr=null;
 try{if(!IN_APP&&navigator.share&&navigator.canShare){const f=new File([cardBlob],cardFile(),{type:'image/jpeg'});if(navigator.canShare({files:[f]}))pr=navigator.share({files:[f],text:t});}}catch(e){pr=null;}
@@ -1771,13 +1771,8 @@ const optHtml=q=>{const o=q.options.map((t,i)=>({t:t,c:i===q.correct}));return o
 function stageHtml(q,rv){const t=TINT[q.category]||['#eee','#ddd'],f=SC[q.id];return `<div class="stage${rv?' reveal':''}${q.kind==='safe'?' safe':''}" style="--t1:${t[0]};--t2:${t[1]}">${f?f():''}</div>`;}
 function playPack(p){location.hash='';show('');startPack(p);}
 function startPack(p){callServer('getPublicConfig',[],function(){},function(){});packId=p;pre=null;prefetchAttempt();startQuiz();}
-/* Bảng thi đua: máy chủ đếm từ sheet KetQua, tính trên 100 hộ, cập nhật mỗi 5 phút */
-let lb=null,lbErr='',lbBusy=false;
-function loadBoard(){lbErr='';callServer('getLeaderboard',[],d=>{lb=d;if(viewId==='thi-dua')render();},m=>{lbErr=m;if(viewId==='thi-dua')render();});}
-function viewBoard(){const n=x=>String(x).replace('.',','),l=lb&&lb.rows||[],mx=l.length?l[0].r||1:1;
-return `<div class="nar">${BACK}<h1>Bảng thi đua các tổ dân phố</h1><p>Xếp theo số lượt tham gia trên 100 hộ để tổ ít hộ không bị thiệt. Không xếp theo điểm, để không ai ngại vì làm sai.</p>${lbErr?'<p class="smp">Chưa tải được bảng thi đua. Bạn thử lại sau ít phút.</p><button type="button" class="btn alt" onclick="loadBoard();render()">Tải lại</button>':!lb?'<p class="smp" role="status">Đang tải bảng thi đua…</p>':!l.length?'<p class="smp"><b>Chưa có lượt nào được tính cho các tổ.</b> Bạn làm thử một lượt và chọn tổ của mình để mở màn nhé!</p><button type="button" class="btn" onclick="playPack(\'\')">Bắt đầu thử thách</button>':`<div class="lb">${l.map((r,i)=>`<div><b>${i+1}</b><b>${esc(r.n)}</b><em>${n(r.r)} lượt/100 hộ</em><i style="width:${Math.max(3,Math.round(r.r/mx*100))}%"></i></div>`).join('')}</div><p class="mu" style="font-size:14px;margin-top:10px">Chỉ tính các lượt có chọn tổ dân phố hoặc quét mã QR của tổ. Cập nhật 5 phút một lần.</p>`}</div>`;}
 let qrTo=30;
-function viewQr(){return `${BACK}<h1>Mã QR riêng cho từng tổ</h1><div class="qp"><div><p>Người dân quét mã của tổ mình thì lượt làm bài tự tính cho tổ đó, không phải gõ tên tổ. Tờ này để in dán ở nhà văn hóa hoặc gửi vào nhóm Zalo của tổ.</p><label class="f" for="qrSel">Chọn tổ dân phố</label><select id="qrSel" onchange="qrTo=+this.value;render()">${toOptions(qrTo)}</select><p style="margin-top:12px"><b>Link của tổ:</b> <span style="overflow-wrap:anywhere">${linkFor(qrTo)}</span></p><button type="button" class="btn" onclick="saveImg('poster','ma-qr-to-'+qrTo+'.jpg')">Tải ảnh để in</button><button type="button" class="btn alt" onclick="copyText(linkFor(qrTo),'Đã sao chép link của tổ.')">Sao chép link</button><button type="button" class="btn alt" onclick="location.hash='to-'+qrTo">Xem trang khi người dân quét mã này</button></div><img id="poster" alt="Tờ mã QR của ${TO_NAME(qrTo)}"></div>`;}
+function viewQr(){return `${BACK}<h1>Mã QR theo Tổ dân phố</h1><div class="qp"><div><p>Người dân quét mã của tổ mình thì lượt làm bài tự tính cho tổ đó, không phải gõ tên tổ. Tờ này để in dán ở nhà văn hóa hoặc gửi vào nhóm Zalo của tổ.</p><label class="f" for="qrSel">Chọn tổ dân phố</label><select id="qrSel" onchange="qrTo=+this.value;render()">${toOptions(qrTo)}</select><p style="margin-top:12px"><b>Link của tổ:</b> <span style="overflow-wrap:anywhere">${linkFor(qrTo)}</span></p><button type="button" class="btn" onclick="saveImg('poster','ma-qr-to-'+qrTo+'.jpg')">Tải ảnh để in</button><button type="button" class="btn alt" onclick="copyText(linkFor(qrTo),'Đã sao chép link của tổ.')">Sao chép link</button><button type="button" class="btn alt" onclick="location.hash='to-'+qrTo">Xem trang khi người dân quét mã này</button></div><img id="poster" alt="Tờ mã QR của ${TO_NAME(qrTo)}"></div>`;}
 function toOptions(sel){return Array.from({length:TO_COUNT},(_,i)=>`<option value="${i+1}"${sel===i+1?' selected':''}>${TO_NAME(i+1)}</option>`).join('');}
 async function drawPoster(n){const a=await cardAssets();try{await document.fonts.load('800 40px "Be Vietnam Pro"');}catch(e){}
 const W=1080,H=1527,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d'),F='"Be Vietnam Pro",system-ui,Arial,sans-serif';
@@ -1785,8 +1780,8 @@ c.fillStyle='#fff';c.fillRect(0,0,W,H);c.fillStyle='#6f0f16';c.fillRect(0,0,W,47
 if(a[1]){const h=120,w=a[1].width*h/a[1].height;c.drawImage(a[1],70,50,w,h);}
 c.textAlign='left';c.fillStyle='#f2d88f';c.font='700 28px '+F;c.fillText('CÔNG AN TỈNH NINH BÌNH',250,100);c.fillStyle='#fff';c.font='800 40px '+F;c.fillText('CÔNG AN PHƯỜNG HOA LƯ',250,150);
 c.textAlign='center';c.font='800 68px '+F;c.fillText('MỖI NGƯỜI DÂN',W/2,290);c.fillStyle='#f2d88f';c.fillText('MỘT LÁ CHẮN SỐ',W/2,372);c.fillStyle='#fff';c.font='600 32px '+F;c.fillText('Thử 5 tình huống, khoảng 2 phút, ẩn danh',W/2,432);
-const m=qrMatrix(linkFor(n)),px=Math.floor(530/m.length),s=px*m.length,x0=(W-s)/2,y0=612;
-c.fillStyle='#6f0f16';c.font='800 58px '+F;c.fillText(TO_NAME(n),W/2,575);
+const m=qrMatrix(linkFor(n)),px=Math.floor(530/m.length),s=px*m.length,x0=(W-s)/2,y0=622;
+c.fillStyle='#6f0f16';c.font='800 58px '+F;c.fillText(TO_NAME(n),W/2,592);c.fillStyle='#4a4f57';c.font='700 28px '+F;c.fillText('MÃ QR THEO TỔ DÂN PHỐ',W/2,526);
 c.fillStyle='#000';m.forEach((r,i)=>r.forEach((v,j)=>{if(v)c.fillRect(x0+j*px,y0+i*px,px,px);}));
 c.fillStyle='#1f2328';c.font='700 38px '+F;c.fillText('Mở camera điện thoại hoặc Zalo để quét',W/2,1280);c.fillStyle='#6f0f16';c.font='800 36px '+F;c.fillText(showLink(n),W/2,1190);c.fillStyle='#4a4f57';c.font='600 27px '+F;c.fillText('Quét xong, đối chiếu đúng địa chỉ này rồi hãy bấm mở',W/2,1230);
 c.fillStyle='#6f0f16';c.fillRect(0,1320,W,207);c.fillStyle='#f2d88f';c.font='700 32px '+F;c.fillText('Nghi bị lừa đảo? Gọi Công an phường Hoa Lư',W/2,1390);c.fillStyle='#fff';c.font='800 68px '+F;c.fillText('0788.099.111',W/2,1470);
@@ -1806,13 +1801,12 @@ function shNextPack(){shPack=shPack==='mix'?'news':shPack==='news'?'tet':'mix';s
 addEventListener('keydown',e=>{if(!$('show'))return;if(e.key==='ArrowRight'){e.preventDefault();shStep();}else if(e.key==='ArrowLeft'){e.preventDefault();shGo(-1);}else if(e.key==='Escape')location.hash='';});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sosModal').classList.contains('hidden'))closeSos();});
 /* ---------- Chuyển màn hình theo phần # của địa chỉ ---------- */
-const VIEWS={'trinh-chieu':viewShow,'ma-qr':viewQr,'thi-dua':viewBoard,'cuoc-goi':viewCall,'kiem-tra':viewCheck,'to-dan-do':viewFam};
+const VIEWS={'trinh-chieu':viewShow,'ma-qr':viewQr,'cuoc-goi':viewCall,'kiem-tra':viewCheck,'to-dan-do':viewFam};
 let viewId='';
-function show(id){if(id==='cuoc-goi'&&viewId!==id)cl.s=-1;if(id==='kiem-tra'&&viewId!==id)sg.clear();if(id==='thi-dua'&&viewId!==id){lbErr='';lbBusy=false;}viewId=VIEWS[id]?id:'';render();window.scrollTo(0,0);}
+function show(id){if(id==='cuoc-goi'&&viewId!==id)cl.s=-1;if(id==='kiem-tra'&&viewId!==id)sg.clear();viewId=VIEWS[id]?id:'';render();window.scrollTo(0,0);}
 function render(){const on=!!viewId;document.querySelector('.wrap').classList.toggle('hidden',on);const v=$('view');v.classList.toggle('hidden',!on);v.style.zoom=viewId==='trinh-chieu'?1:FS[fsI];v.innerHTML=on?VIEWS[viewId]():'';document.querySelectorAll('.pv a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+viewId));
 if(viewId==='ma-qr'){const n=qrTo;drawPoster(n).then(c=>{const p=$('poster');if(p&&n===qrTo)p.src=c.toDataURL('image/jpeg',.9);});}
 if(viewId==='to-dan-do')famDraw();
-if(viewId==='thi-dua'&&!lb&&!lbErr&&!lbBusy){lbBusy=true;loadBoard();}
 if(viewId==='trinh-chieu'){const b=$('shMain');if(b)b.focus({preventScroll:true});}}
 function route(){const h=location.hash.slice(1),m=h.match(/^to-(\d{1,2})$/);if(m)setTo(+m[1]);if(!VIEWS[h]&&!m&&h)return;if(m||!h){if(document.body.classList.contains('inquiz')&&!m){show('');return;}if(m)restartQuiz();}show(h);}
 /*sau*/
