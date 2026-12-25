@@ -1331,8 +1331,8 @@ function checkVoices(){if(!('speechSynthesis' in window))return;const v=speechSy
 function toast(m){const d=document.createElement('div');d.className='toast';d.setAttribute('role','status');d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),4000);}
 function fallbackCopy(t,done){const a=document.createElement('textarea');a.value=t;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();let ok=false;try{ok=document.execCommand('copy');}catch(e){}a.remove();if(ok)done();else toast('Không sao chép được. Bạn hãy chụp màn hình thẻ kết quả để gửi.');}
 function copyText(t,msg){const done=()=>toast(msg||'Đã sao chép lời mời. Mở Zalo và dán để gửi cho người thân.');if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(done,()=>fallbackCopy(t,done));else fallbackCopy(t,done);}
-function saveParticipant(){const ag=$('ageGroup').value,rg=$('residentGroup').value.trim(),m=$('pMsg'),b=$('pBtn');if(!ag||!rg){m.textContent='Vui lòng chọn nhóm tuổi và tổ dân phố.';return;}b.disabled=true;m.textContent='Đang gửi…';const tk=attemptToken,go=()=>{if(tk!==attemptToken)return;if(subSt==='err'){b.disabled=false;m.textContent='Chưa gửi được vì kết quả chưa lưu được. Bạn kiểm tra mạng rồi làm lại nhé.';return;}callServer('saveParticipant',[tk,{ageGroup:ag,residentGroup:TO_LIST[rg-1][0]}],()=>{if(tk===attemptToken)m.textContent='Cảm ơn bạn! Đã ghi nhận cho '+TO_NAME(rg)+'.';},e=>{if(tk!==attemptToken)return;b.disabled=false;m.textContent='Chưa gửi được: '+e;});};if(subSt==='wait')subWait=go;else go();}
-let subSt='',subWait=null;function subDone(){const f=subWait;subWait=null;if(f)f();}
+function saveParticipant(){const ag=$('ageGroup').value,rg=$('residentGroup').value.trim(),m=$('pMsg'),b=$('pBtn');if(!ag||!rg){m.textContent='Vui lòng chọn nhóm tuổi và tổ dân phố.';return;}b.disabled=true;m.textContent='Đang gửi…';const tk=attemptToken,go=()=>{if(tk!==attemptToken)return;if(subSt==='err'){b.disabled=false;m.textContent='Chưa gửi được vì kết quả chưa lưu được. Bạn kiểm tra mạng rồi làm lại nhé.';return;}callServer('saveParticipant',[tk,{ageGroup:ag,residentGroup:TO_LIST[rg-1][0]}],()=>{if(tk===attemptToken)m.textContent='Cảm ơn bạn! Đã ghi nhận cho '+TO_NAME(rg)+'.';},e=>{if(tk!==attemptToken)return;b.disabled=false;m.textContent='Chưa gửi được: '+e;});};if(subSt==='err'){subWait=go;sendRes(2);}else if(subSt==='wait')subWait=go;else go();}
+let subSt='',subWait=null,sendRes=null;function subDone(){const f=subWait;subWait=null;if(f)f();}
 let ttsOk=false,viVoice=null,lastFb=null;
 let appUrl='';
 
@@ -1598,10 +1598,12 @@ function finish(){document.body.classList.add('inresult');$('ttsBtn').classList.
 $('saveStatus').textContent='Đang lưu kết quả…';setTimeout(function(){if(!pre)prefetchAttempt();},1500);
 hideScore=false;const local={score:Object.values(groupStats).reduce(function(a,g){return a+g.ok;},0),total:quiz.length};
 hideScore=local.score<local.total*.6;$('hideScore').checked=hideScore;inviteId='';document.querySelectorAll('#invCards button').forEach((x,i)=>x.setAttribute('aria-pressed',String(!i)));showCard(local);renderReview();
-subSt='wait';const myTk=attemptToken;callServer('submitQuiz',[{attemptToken:attemptToken,residentGroup:toId?TO_LIST[toId-1][0]:'',durationSeconds:Math.round((Date.now()-startedAt)/1000),participant:profile,answers:answers}],function(res){
-if(myTk!==attemptToken)return;subSt='ok';subDone();
-if(res&&typeof res.score==='number'&&res.total)showCard(res);$('saveStatus').textContent='Đã ghi nhận kết quả. Chương trình không lưu họ tên, số điện thoại của bạn.';},
-function(m){if(myTk!==attemptToken)return;subSt='err';subDone();$('saveStatus').textContent='Chưa lưu được kết quả: '+m+' Thẻ kết quả vẫn dùng và chia sẻ bình thường.';});}
+const tk=attemptToken,goi={attemptToken:tk,residentGroup:toId?TO_LIST[toId-1][0]:'',durationSeconds:Math.round((Date.now()-startedAt)/1000),answers:answers};
+/* Mạng tới Google có lúc treo: tự gửi lại ngầm tối đa 3 đợt. Cùng một mã lượt nên máy chủ không ghi trùng. */
+sendRes=function(n){subSt='wait';callServer('submitQuiz',[goi],function(res){if(tk!==attemptToken)return;if(res&&typeof res.score==='number'&&res.total)showCard(res);$('saveStatus').textContent='Đã ghi nhận kết quả. Chương trình không lưu họ tên, số điện thoại của bạn.';subSt='ok';subDone();},
+function(m){if(n<3){if(tk===attemptToken)$('saveStatus').textContent='Mạng hơi chậm, đang tự lưu lại…';setTimeout(function(){if(tk===attemptToken)sendRes(n+1);else callServer('submitQuiz',[goi],function(){},function(){});},2000);return;}
+if(tk!==attemptToken)return;$('saveStatus').textContent='Chưa lưu được kết quả: '+m+' Thẻ kết quả vẫn dùng và chia sẻ bình thường.';subSt='err';subDone();});};
+sendRes(1);}
 function addAct(p,text,prefix){const m=text.match(/^(DỪNG LẠI|KIỂM CHỨNG|BẢO VỆ)\s*[–:-]\s*(.*)$/);if(prefix)p.appendChild(document.createTextNode(prefix));if(m){const b=document.createElement('b');b.className='stp';b.textContent=m[1];p.appendChild(b);p.appendChild(document.createTextNode(' '+m[2]));}else p.appendChild(document.createTextNode(text));}
 function renderReview(){const r=$('review');r.innerHTML='';const add=(tag,txt)=>{const e=document.createElement(tag);e.textContent=txt;r.appendChild(e);return e;};
 if(!wrongItems.length){add('b','Bạn trả lời đúng tất cả tình huống.');return;}
@@ -1768,7 +1770,7 @@ function hideChanged(){hideScore=$('hideScore').checked;renderCard();}
 const optHtml=q=>{const o=q.options.map((t,i)=>({t:t,c:i===q.correct}));return o;};
 function stageHtml(q,rv){const t=TINT[q.category]||['#eee','#ddd'],f=SC[q.id];return `<div class="stage${rv?' reveal':''}${q.kind==='safe'?' safe':''}" style="--t1:${t[0]};--t2:${t[1]}">${f?f():''}</div>`;}
 function playPack(p){location.hash='';show('');startPack(p);}
-function startPack(p){packId=p;pre=null;prefetchAttempt();startQuiz();}
+function startPack(p){callServer('getPublicConfig',[],function(){},function(){});packId=p;pre=null;prefetchAttempt();startQuiz();}
 /* Bảng thi đua: máy chủ đếm từ sheet KetQua, tính trên 100 hộ, cập nhật mỗi 5 phút */
 let lb=null,lbErr='',lbBusy=false;
 function loadBoard(){lbErr='';callServer('getLeaderboard',[],d=>{lb=d;if(viewId==='thi-dua')render();},m=>{lbErr=m;if(viewId==='thi-dua')render();});}
